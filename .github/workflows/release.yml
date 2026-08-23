@@ -1,0 +1,95 @@
+# Builds the release APK and attaches it to a GitHub Release.
+#
+# Triggered by pushing a version tag:
+#
+#     git tag v1.0.0 && git push origin v1.0.0
+#
+# The APK is built here rather than committed, so a 55MB binary never enters
+# the repository's history. The build runs the same checks a reviewer would:
+# code generation, analysis and the full test suite must pass before an
+# artifact is published.
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and publish the APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          # The version this project was built and verified against. Relax to
+          # `channel: stable` alone if you would rather track the channel.
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # The generated files are committed, so this is a consistency check
+      # rather than a necessity: it fails if a .g.dart has drifted from the
+      # declaration it was generated from.
+      - name: Run code generation
+        run: dart run build_runner build
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/app/outputs/flutter-apk/app-release.apk
+          generate_release_notes: true
+          body: |
+            ## TaskFlow — ${{ github.ref_name }}
+
+            A Flutter project-management app running entirely on a bundled mock
+            data layer. No backend, no network: install it and sign in.
+
+            **Install:** download `app-release.apk` below and open it on an
+            Android device (allow installs from unknown sources), or
+            `adb install app-release.apk`.
+
+            ### Test credentials
+
+            Password for every account: `Password123!`
+
+            | Organization | Role | Email |
+            |---|---|---|
+            | Nimbus Digital | Admin | `ava.admin@nimbusdigital.test` |
+            | Nimbus Digital | Member | `marcus.member@nimbusdigital.test` |
+            | Harborlight Studios | Admin | `daniel.admin@harborlightstudios.test` |
+            | Harborlight Studios | Member | `elena.member@harborlightstudios.test` |
+
+            Sign in as a member to see role enforcement, or as the Harborlight
+            admin to see organization scoping. The offline switch, forced
+            failures and the token-expiry trigger are under **Profile**; the
+            README explains what each one does.
+
+            > Signed with the default debug keystore, as an assignment build.
+            > A store submission would sign with a release key.

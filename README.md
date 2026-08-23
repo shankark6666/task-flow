@@ -14,6 +14,7 @@ Swapping in Dio changes that class and nothing above it.
 ## Contents
 
 - [Running it](#running-it)
+- [Installing the APK](#installing-the-apk)
 - [Test credentials](#test-credentials)
 - [Architecture](#architecture)
 - [Folder structure](#folder-structure)
@@ -58,6 +59,22 @@ flutter build apk --release
 and every `*_model.dart` are generated. The generated `.g.dart` files are
 committed, so a fresh clone runs without it — but re-run it after changing any
 of those files.
+
+## Installing the APK
+
+Tagged builds are published as GitHub Releases with the APK attached, built by
+CI from the tagged commit:
+
+**https://github.com/shankark6666/task-flow/releases/latest**
+
+Download `app-release.apk` and open it on an Android device (allow installs
+from unknown sources), or `adb install app-release.apk`. It is signed with the
+debug keystore, as an assignment build; a store submission would use a release
+key.
+
+To cut a new one: `git tag v1.0.1 && git push origin v1.0.1`. The workflow runs
+code generation, `flutter analyze` and the full test suite before it publishes,
+so a release only exists if those passed.
 
 ## Test credentials
 
