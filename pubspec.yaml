@@ -20,10 +20,10 @@ dependencies:
 
   # Storage
   shared_preferences: ^2.5.3
-  flutter_secure_storage: ^10.3.1
+  flutter_secure_storage: ^11.0.0
 
   # Dependency injection
-  get_it: ^8.0.3
+  get_it: ^9.2.1
 
   # Utils
   intl: ^0.20.2
