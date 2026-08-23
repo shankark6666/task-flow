@@ -22,6 +22,9 @@ void main() {
   const password = 'Password123!';
 
   Future<void> launch(WidgetTester tester) async {
+    // Each test builds the container from scratch; on a device the previous
+    // test's registrations are still there otherwise.
+    await resetServiceLocator();
     await setupServiceLocator();
     // Start every run from the shipped fixture and a signed-out state.
     await sl<MockDataStore>().reseedFromAsset();
