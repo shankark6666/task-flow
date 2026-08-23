@@ -1,0 +1,29 @@
+builders:
+  di_generator:
+    import: "package:task_flow/src/generators/di_generator.dart"
+    builder_factories: ["diBuilder"]
+    build_extensions: {".dart": [".di_generator.g.part"]}
+    auto_apply: none
+    build_to: cache
+    applies_builders: ["source_gen|combining_builder"]
+
+  router_generator:
+    import: "package:task_flow/src/generators/router_generator.dart"
+    builder_factories: ["routerBuilder"]
+    build_extensions: {".dart": [".router_generator.g.part"]}
+    auto_apply: none
+    build_to: cache
+    applies_builders: ["source_gen|combining_builder"]
+
+targets:
+  $default:
+    builders:
+      task_flow|di_generator:
+        enabled: true
+        generate_for:
+          - lib/config/di/app_setup.dart
+
+      task_flow|router_generator:
+        enabled: true
+        generate_for:
+          - lib/config/router/app_router.dart
