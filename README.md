@@ -351,6 +351,11 @@ Nothing in the suite depends on execution order or on a network.
   in one call, which is right for this data size and wrong for ten thousand
   tasks; a real API would take the filter as query parameters. `TaskFilter` is
   already a value object, so that change is confined to the data source.
+- **No request cancellation.** The bonus asks for it; with an in-memory backend
+  there is nothing to cancel, and adding a `CancellationToken` to `ApiClient`
+  would be API surface serving nothing. The place it would go is `ApiRequest`.
+- **No localization.** Copy is English, written inline rather than through ARB
+  files. Extracting it later is mechanical; nothing computes a sentence.
 - **The router is hand-rolled** (Navigator 2.0 + a code generator) rather than
   `go_router`, to mirror the reference architecture this app was asked to match.
   It gives typed navigation and deep-link parsing from one declaration; it does

@@ -103,7 +103,11 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
                           selected: _draft.statuses.contains(status),
                           onSelected: (selected) => setState(() {
                             final next = {..._draft.statuses};
-                            selected ? next.add(status) : next.remove(status);
+                            if (selected) {
+                              next.add(status);
+                            } else {
+                              next.remove(status);
+                            }
                             _draft = _draft.copyWith(statuses: next);
                           }),
                         ),
@@ -120,9 +124,11 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
                           selected: _draft.priorities.contains(priority),
                           onSelected: (selected) => setState(() {
                             final next = {..._draft.priorities};
-                            selected
-                                ? next.add(priority)
-                                : next.remove(priority);
+                            if (selected) {
+                              next.add(priority);
+                            } else {
+                              next.remove(priority);
+                            }
                             _draft = _draft.copyWith(priorities: next);
                           }),
                         ),
@@ -149,9 +155,11 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
                           selected: _draft.assigneeIds.contains(member.user.id),
                           onSelected: (selected) => setState(() {
                             final next = {..._draft.assigneeIds};
-                            selected
-                                ? next.add(member.user.id)
-                                : next.remove(member.user.id);
+                            if (selected) {
+                              next.add(member.user.id);
+                            } else {
+                              next.remove(member.user.id);
+                            }
                             _draft = _draft.copyWith(assigneeIds: next);
                           }),
                         ),
